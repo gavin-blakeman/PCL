@@ -77,7 +77,7 @@ namespace PCL
     {
       case VU_NONE:
       {
-        ERRORMESSAGE("Velocity: Invalid Units");
+        RUNTIME_ERROR("Velocity: Invalid Units");
         break;
       };
       case VU_MPS:
@@ -99,7 +99,7 @@ namespace PCL
       };
       default:
       {
-        ERRORMESSAGE("Velocity: Invalid Units");
+        RUNTIME_ERROR("Velocity: Invalid Units");
         break;
       };
     };
@@ -131,7 +131,7 @@ namespace PCL
     {
       case VU_NONE:
       {
-        ERRORMESSAGE("Velocity: Invalid Units");
+        RUNTIME_ERROR("Velocity: Invalid Units");
         break;
       };
       case VU_MPS:
@@ -153,7 +153,7 @@ namespace PCL
       };
       default:
       {
-        ERRORMESSAGE("Velocity: Invalid Units");
+        RUNTIME_ERROR("Velocity: Invalid Units");
         break;
       };
     };

@@ -76,7 +76,7 @@ namespace PCL
     switch (unit)
     {
     case DU::NONE:
-      ERRORMESSAGE("LENGTH: Invalid Units");
+      RUNTIME_ERROR("LENGTH: Invalid Units");
       break;
     case DU::METER:
       retVal = _length;
@@ -103,7 +103,7 @@ namespace PCL
       retVal = MeterToMile(_length);
       break;
     default:
-      ERRORMESSAGE("LENGTH: Invalid Units");
+      RUNTIME_ERROR("LENGTH: Invalid Units");
       break;
     };
 
@@ -140,7 +140,7 @@ namespace PCL
     switch (unit)
     {
     case DU::NONE:
-      ERRORMESSAGE("LENGTH: Invalid Units");
+      RUNTIME_ERROR("LENGTH: Invalid Units");
       break;
     case DU::METER:
       _length = length;
@@ -167,7 +167,7 @@ namespace PCL
       _length = MileToMeter(length);
       break;
     default:
-      ERRORMESSAGE("LENGTH: Invalid Units");
+      RUNTIME_ERROR("LENGTH: Invalid Units");
       break;
     };
   }

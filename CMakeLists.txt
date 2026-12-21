@@ -1,15 +1,15 @@
-﻿# PCL Library CMAKE file
+# PCL: Physics Class Library (physical quantities with unit conversions).
+#
+# Builds standalone (tests on by default) or as a subproject (tests off unless PCL_BUILD_TESTS is
+# set). GCL (and through it SCL) is added automatically when it sits next to this directory and no
+# parent project has defined it yet.
+cmake_minimum_required(VERSION 3.24)
 
-CMAKE_MINIMUM_REQUIRED(VERSION 3.14 FATAL_ERROR)
+project(PCL LANGUAGES CXX DESCRIPTION "Physics Class Library")
 
-PROJECT(PCL)
+option(PCL_BUILD_TESTS "Build the PCL unit tests" ${PROJECT_IS_TOP_LEVEL})
 
-SET(CMAKE_CXX_STANDARD 20)
-SET(CMAKE_CXX_STANDARD_REQUIRED True)
-
-set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR}/${PROJECT_NAME})
-
-set(SOURCES
+add_library(PCL STATIC
   source/common.cpp
   source/distance.cpp
   source/mass.cpp
@@ -17,26 +17,18 @@ set(SOURCES
   source/temperature.cpp
   source/velocity.cpp
   )
-set(HEADERS
-  include/common.h
-  include/constants.h
-  include/distance.h
-  include/mass.h
-  include/pressure.h
-  include/temperature.h
-  include/velocity.h
-  PCL
-  )
-  
-set(DIRECTORIES  
-  ${CMAKE_SOURCE_DIR}/GCL
-  ${CMAKE_SOURCE_DIR}/SCL    
-  ${CMAKE_SOURCE_DIR}/fmt/include
-  ${Boost_INCLUDE_DIRS}
-  ${CMAKE_SOURCE_DIR}/xlnt/include
-  )
+add_library(PCL::PCL ALIAS PCL)
 
+target_compile_features(PCL PUBLIC cxx_std_23)
+set_target_properties(PCL PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
+target_include_directories(PCL PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(PCL PUBLIC GCL::GCL)
 
-add_library(${PROJECT_NAME} STATIC ${SOURCES} ${HEADERS})
+if(NOT TARGET GCL AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../GCL/CMakeLists.txt)
+  add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../GCL ${CMAKE_CURRENT_BINARY_DIR}/GCL)
+endif()
 
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} PRIVATE ${DIRECTORIES})
+if(PCL_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(test)
+endif()

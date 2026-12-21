@@ -98,7 +98,7 @@ namespace PCL
     {
       case PU::NONE:
       {
-        ERRORMESSAGE("PRESSURE: Invalid Units");
+        RUNTIME_ERROR("PRESSURE: Invalid Units");
         break;
       };
       case PU::PA:
@@ -122,7 +122,7 @@ namespace PCL
       retVal = PaToInHg(pressure_);
       break;
     default:
-      ERRORMESSAGE("PRESSURE: Invalid Units");
+      RUNTIME_ERROR("PRESSURE: Invalid Units");
       break;
     };
 
@@ -153,7 +153,7 @@ namespace PCL
     switch (units)
     {
     case PU::NONE:
-      ERRORMESSAGE("PRESSURE: Invalid Units");
+      RUNTIME_ERROR("PRESSURE: Invalid Units");
       break;
     case PU::PA:
       pressure_ = Pressure;
@@ -174,7 +174,7 @@ namespace PCL
       pressure_ = InHgToPa(Pressure);
       break;
     default:
-      ERRORMESSAGE("PRESSURE: Invalid Units");
+      RUNTIME_ERROR("PRESSURE: Invalid Units");
       break;
     };
   }

@@ -37,6 +37,7 @@
 //*********************************************************************************************************************************
 
 #include "include/mass.h"
+#include "include/constants.h"
 
 #include <GCL>
 
@@ -69,7 +70,7 @@ namespace PCL
     switch (unit)
     {
     case MU_NONE:
-      ERRORMESSAGE("MASS: Invalid Units");
+      RUNTIME_ERROR("MASS: Invalid Units");
       break;
     case MU_KG:
       retVal = _kg;
@@ -78,7 +79,7 @@ namespace PCL
       retVal = KGtoLB(_kg);
       break;
     default:
-      ERRORMESSAGE("MASS: Invalid Units");
+      RUNTIME_ERROR("MASS: Invalid Units");
       break;
     };
 
@@ -106,7 +107,7 @@ namespace PCL
     switch (unit)
     {
     case MU_NONE:
-      ERRORMESSAGE("MASS: Invalid Units");
+      RUNTIME_ERROR("MASS: Invalid Units");
       break;
     case MU_KG:
       _kg = mass;
@@ -115,9 +116,27 @@ namespace PCL
       _kg = LBtoKG(mass);
       break;
     default:
-      ERRORMESSAGE("MASS: Invalid Units");
+      RUNTIME_ERROR("MASS: Invalid Units");
       break;
     };
+  }
+
+  /// @brief Converts pounds to kilograms.
+  /// @param[in] toConvert: The mass in pounds.
+  /// @returns The mass in kilograms.
+
+  double CMass::LBtoKG(double toConvert)
+  {
+    return toConvert * DPOUND;
+  }
+
+  /// @brief Converts kilograms to pounds.
+  /// @param[in] toConvert: The mass in kilograms.
+  /// @returns The mass in pounds.
+
+  double CMass::KGtoLB(double toConvert)
+  {
+    return toConvert / DPOUND;
   }
 
 }  // namespace PCL

@@ -113,7 +113,7 @@ namespace PCL
     switch (units)
     {
     case TU_NONE:
-      ERRORMESSAGE("TEMPERATURE: Invalid Units");
+      RUNTIME_ERROR("TEMPERATURE: Invalid Units");
       break;
     case TU_C:
       retVal = KelvinToCelsius(temperature_);
@@ -124,8 +124,11 @@ namespace PCL
     case TU_F:
       retVal = KelvinToFarenheit(temperature_);
       break;
+    case TU_R:
+      retVal = KelvinToRankine(temperature_);
+      break;
     default:
-      ERRORMESSAGE("TEMPERATURE: Invalid Units");
+      RUNTIME_ERROR("TEMPERATURE: Invalid Units");
       break;
     };
 
@@ -153,7 +156,7 @@ namespace PCL
     switch (units)
     {
     case TU_NONE:
-      ERRORMESSAGE("TEMPERATURE: Invalid Units");
+      RUNTIME_ERROR("TEMPERATURE: Invalid Units");
       break;
     case TU_C:
       temperature_ = CelsiusToKelvin(newTemperature);
@@ -164,8 +167,11 @@ namespace PCL
     case TU_F:
       temperature_ = FarenheitToKelvin(newTemperature);
       break;
+    case TU_R:
+      temperature_ = RankineToKelvin(newTemperature);
+      break;
     default:
-      ERRORMESSAGE("TEMPERATURE: Invalid Units");
+      RUNTIME_ERROR("TEMPERATURE: Invalid Units");
       break;
     };
   }

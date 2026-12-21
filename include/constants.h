@@ -59,6 +59,7 @@ namespace PCL
   double const DFOOT = 0.3048;                                        ///< meters per foot
   double const DLEAGUE = 4828.032;                                    ///< meters per league
   double const DMILE = 1609.344;                                      ///< meters per mile
+  double const DPOUND = 0.45359237;                                   ///< kilograms per (avoirdupois) pound (exact)
 
     // Temperature
 
@@ -66,7 +67,7 @@ namespace PCL
 
     // Pressure
 
-  double const DPAPSI = 6.895E3;
+  double const DPAPSI = 6894.757293168361;                            ///< Pascals per psi (0.45359237 kg x 9.80665 m/s2 / (0.0254 m)2)
   double const DPAATM = 1.01325E5;
   double const DPATORR = 133.322;
   double const DBARPA = 1E5;                                          ///< Pascals per bar
